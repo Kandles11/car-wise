@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarWise — Case Study</title>
+  <meta name="description" content="CarWise — Helping first-time car buyers. Case study and portfolio piece." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    
+    :root {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --muted: #64748b;
+      --accent: #faaf40;
+      --accent2: #ed3b36;
+      --glass: rgba(0,0,0,0.03);
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 60%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+    
+    a:hover {
+      color: #ffc266;
+      opacity: 0.9;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    
+    .logo {
+      width: 150px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      align-self: center;
+    }
+    
+    .logo:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .navlinks {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    
+    .navlinks a {
+      font-size: 14px;
+      font-weight: 500;
+      padding: 6px 0;
+      position: relative;
+      color: var(--text-secondary);
+    }
+    
+    .navlinks a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    
+    .navlinks a:hover {
+      color: var(--accent);
+    }
+    
+    .navlinks a:hover::after {
+      width: 100%;
+    }
+    
+    header.hero {
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      gap: 40px;
+      align-items: center;
+      padding: 48px 0;
+      margin-bottom: 24px;
+    }
+    
+    .hero-copy h1 {
+      margin: 0;
+      font-size: 48px;
+      line-height: 1.1;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    
+    .hero-copy p {
+      color: var(--muted);
+      margin-top: 0;
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 90%;
+    }
+    
+    .cta {
+      margin-top: 28px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      background: var(--accent);
+      border: none;
+      padding: 14px 24px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(250, 175, 64, 0.3);
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(250, 175, 64, 0.4);
+      background: #ffc266;
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .btn.secondary {
+      background: transparent;
+      border: 2px solid rgba(0,0,0,0.15);
+      color: var(--accent);
+      box-shadow: none;
+    }
+    
+    .btn.secondary:hover {
+      background: rgba(250, 175, 64, 0.1);
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(250, 175, 64, 0.2);
+    }
+    
+    .card {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      border-color: rgba(0,0,0,0.12);
+    }
+    
+    .kpi {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .kpi div {
+      flex: 1;
+      min-width: 150px;
+    }
+    
+    .kpi strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+    
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    section:last-of-type {
+      border-bottom: none;
+    }
+    
+    h2 {
+      margin: 0 0 20px 0;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+    
+    h3 {
+      margin: 0 0 12px 0;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    
+    p {
+      margin: 0 0 16px 0;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+    
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    
+    .persona {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+    
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .list li {
+      padding: 6px 0;
+      color: var(--text-secondary);
+    }
+    
+    .list li::before {
+      content: '→';
+      color: var(--accent);
+      margin-right: 8px;
+      font-weight: 600;
+    }
+    
+    .chips {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .chip {
+      background: var(--glass);
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px solid rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+    }
+    
+    .chip:hover {
+      background: rgba(250, 175, 64, 0.1);
+      border-color: rgba(250, 175, 64, 0.3);
+      color: var(--accent);
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    
+    .feature {
+      padding: 20px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.02), transparent);
+      border-radius: 12px;
+      border: 1px solid rgba(0,0,0,0.08);
+      transition: all 0.2s ease;
+    }
+    
+    .feature:hover {
+      background: linear-gradient(180deg, rgba(0,0,0,0.04), transparent);
+      border-color: rgba(250, 175, 64, 0.3);
+      transform: translateY(-2px);
+    }
+    
+    .feature strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+      font-size: 16px;
+    }
+    
+    footer {
+      padding: 40px 0;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 48px;
+      border-top: 1px solid rgba(0,0,0,0.1);
+    }
+    
+    .sidebar-proto {
+      background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+      padding: 24px;
+      border-radius: 12px;
+      color: var(--muted);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    
+    .proto-embed {
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(180deg, #e2e8f0, #cbd5e1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      color: var(--muted);
+      border: 1px solid rgba(0,0,0,0.1);
+      font-style: italic;
+    }
+    
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    
+    .check {
+      background: rgba(241, 245, 249, 0.8);
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    
+    .small {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    
+    .icon {
+      display: inline-block;
+      width: 20px;
+      text-align: center;
+      margin-right: 8px;
+      color: var(--accent);
+    }
+    
+    .section-icon {
+      display: inline-block;
+      font-size: 32px;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    
+    .stat-card {
+      text-align: center;
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(250, 175, 64, 0.05), transparent);
+      border-radius: 12px;
+      border: 1px solid rgba(250, 175, 64, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(250, 175, 64, 0.15);
+    }
+    
+    .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 8px 0;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    
+    img:hover {
+      transform: scale(1.01);
+    }
+    
+    ol, ul:not(.list) {
+      padding-left: 24px;
+      color: var(--text-secondary);
+    }
+    
+    ol li, ul:not(.list) li {
+      margin-bottom: 8px;
+      line-height: 1.7;
+    }
+    
+    @media (max-width: 980px) {
+      header.hero {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      
+      .hero-copy h1 {
+        font-size: 36px;
+      }
+      
+      .hero-copy p {
+        max-width: 100%;
+        font-size: 16px;
+      }
+      
+      .features {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .stat-card {
+        padding: 20px;
+      }
+      
+      .stat-number {
+        font-size: 28px;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .persona {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .navlinks {
+        gap: 16px;
+      }
+    }
+    
+    @media (max-width: 640px) {
+      .container {
+        padding: 20px 16px;
+      }
+      
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      
+      .navlinks {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      
+      .hero-copy h1 {
+        font-size: 28px;
+      }
+      
+      h2 {
+        font-size: 28px;
+      }
+      
+      .features {
+        grid-template-columns: 1fr;
+      }
+      
+      .cta {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+      
+      .kpi {
+        flex-direction: column;
+      }
+      
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand"><div class="logo"><img src="images/logo.png" alt="CarWise logo" style="width:100%;height:100%;object-fit:contain;object-position:center;border-radius:10px;" /></div><div>
+        <div style="font-weight:700">CarWise</div>
+        <div style="font-size:12px;color:var(--muted)">Case study — First-time car buyers</div>
+      </div></div>
+      <div class="navlinks small">
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
+        <a href="#problem">Problem</a>
+        <a href="#features">Features</a>
+        <a href="#prototype">Prototype</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <h1>CarWise — Empowering first-time car buyers with clarity and confidence</h1>
+        <p>Independent, trust-forward guidance that helps young buyers understand financing, compare vehicles, and negotiate with transparency.</p>
+        <div class="cta">
+          <button class="btn">View Prototype</button>
+        </div>
+        <div style="margin-top:20px" class="card">
+          <div class="kpi">
+            <div><div class="small"><i class="fas fa-user-tie icon"></i>Role</div><strong>Lead Developer — Mason Thomas</strong></div>
+            <div><div class="small"><i class="fas fa-users icon"></i>Team</div><strong>Angelly, Asmaa, Chunnu, Urwah</strong></div>
+            <div><div class="small"><i class="fas fa-building icon"></i>Client</div><strong>Capital One</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <img src="images/hero.png" alt="CarWise prototype hero" style="width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 4px 16px rgba(0,0,0,0.1);" />
+      </aside>
+    </header>
+
+    <section id="about">
+      <h2><i class="fas fa-info-circle section-icon"></i> About this case study</h2>
+      <p class="small">This page is the portfolio-record of a semester-long applied design project for Capital One: CarWise — a standalone web platform to help first-time car buyers. The case study follows the ATCM 4341 rubric and contains searchable sections for easy navigation.</p>
+
+      <div class="grid" style="margin-top:12px">
+        <div class="card">
+          <h3><i class="fas fa-user icon"></i>Who I am</h3>
+          <p class="small">Mason Thomas — Lead Developer. I built the project's technical prototype, created interactive demos, and collaborated on research and product decisions.</p>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-users icon"></i>Team</h3>
+          <ul class="list small">
+            <li><i class="fas fa-tasks" style="color:var(--accent);margin-right:8px;"></i>Angelly Tejada — Project Manager</li>
+            <li><i class="fas fa-palette" style="color:var(--accent);margin-right:8px;"></i>Asmaa Adi — Lead Designer</li>
+            <li><i class="fas fa-search" style="color:var(--accent);margin-right:8px;"></i>Chunnu Ghimire — Researcher</li>
+            <li><i class="fas fa-search" style="color:var(--accent);margin-right:8px;"></i>Urwah Alpial — Researcher</li>
+            <li><i class="fas fa-code" style="color:var(--accent);margin-right:8px;"></i><strong>Mason Thomas — Lead Developer</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <h3><i class="fas fa-tools icon"></i>Tools</h3>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+          <div class="chip"><i class="fas fa-figma" style="margin-right:6px;"></i>Figma</div>
+          <div class="chip"><i class="fas fa-file-alt" style="margin-right:6px;"></i>Notion</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2><i class="fas fa-microscope section-icon"></i> Research & background</h2>
+      <p class="small">We ran surveys and interviews with first-time and previous car buyers, performed competitive analysis, and synthesized findings into personas and journey maps. Below are highlights.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px;">
+        <div class="stat-card">
+          <i class="fas fa-poll" style="font-size:32px;color:var(--accent);"></i>
+          <div class="stat-number">110+</div>
+          <div class="stat-label">Survey Respondents</div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-comments" style="font-size:32px;color:var(--accent);"></i>
+          <div class="stat-number">8</div>
+          <div class="stat-label">User Interviews</div>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-chart-line" style="font-size:32px;color:var(--accent);"></i>
+          <div class="stat-number">100%</div>
+          <div class="stat-label">Data-Driven Insights</div>
+        </div>
+      </div>
+
+      <div class="grid" style="margin-top:24px">
+        <div class="card">
+          <h3><i class="fas fa-clipboard-list icon"></i>Methods & sample</h3>
+          <ul class="small">
+            <li><i class="fas fa-check-circle" style="color:var(--accent);margin-right:8px;"></i>Surveys: N &gt; 110 respondents (students & young adults)</li>
+            <li><i class="fas fa-check-circle" style="color:var(--accent);margin-right:8px;"></i>Interviews: 8 semi-structured interviews (mix of first-time and previous buyers)</li>
+            <li><i class="fas fa-check-circle" style="color:var(--accent);margin-right:8px;"></i>Competitive review: current car-buying sites, dealership workflows</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-lightbulb icon"></i>Key findings</h3>
+          <ul class="small">
+            <li><i class="fas fa-exclamation-triangle" style="color:var(--accent2);margin-right:8px;"></i>High anxiety about loan terms, payments, and being pressured by dealerships.</li>
+            <li><i class="fas fa-globe" style="color:var(--accent);margin-right:8px;"></i>Users rely on online resources but want transparent out-the-door pricing.</li>
+            <li><i class="fas fa-graduation-cap" style="color:var(--accent);margin-right:8px;"></i>Students & young adults asked for step-by-step guidance and negotiation scripts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="margin-top:16px" class="card">
+        <h3><i class="fas fa-folder-open icon"></i>Research artifacts</h3>
+        <div class="chips" style="margin-top:12px">
+          <div class="chip"><i class="fas fa-user-circle" style="margin-right:6px;"></i>Persona</div>
+          <div class="chip"><i class="fas fa-heart" style="margin-right:6px;"></i>Empathy map</div>
+          <div class="chip"><i class="fas fa-route" style="margin-right:6px;"></i>Journey map</div>
+          <div class="chip"><i class="fas fa-chart-bar" style="margin-right:6px;"></i>Survey charts</div>
+        </div>
+        <div style="margin-top:24px">
+          <h4 style="margin:0 0 16px 0;font-size:18px;font-weight:600;color:var(--text-primary);"><i class="fas fa-chart-pie icon"></i>Survey Results</h4>
+          <img src="images/graph1.png" alt="Confidence spotting fair price" style="max-width:700px;width:100%;margin:8px auto 0;display:block;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" />
+          <img src="images/graph2.png" alt="Anxiety about loans" style="max-width:700px;width:100%;margin:16px auto 0;display:block;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" />
+          <img src="images/Picture1.png" alt="Guidance expected" style="max-width:700px;width:100%;margin:16px auto 0;display:block;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+    </section>
+
+    <section id="problem">
+      <h2><i class="fas fa-bullseye section-icon"></i> Problem statement & goals</h2>
+      <div class="grid">
+        <div class="card">
+          <h3><i class="fas fa-exclamation-circle icon"></i>Problem statement</h3>
+          <p class="small">When a young adult is preparing to buy their first car at a dealership, they want to feel confident identifying red flags and negotiating terms informed by research so they can secure a deal that fits both their budget and needs.</p>
+        </div>
+
+        <div class="card">
+          <h3><i class="fas fa-flag-checkered icon"></i>Project goals</h3>
+          <ul class="small">
+            <li><i class="fas fa-arrow-up" style="color:var(--accent);margin-right:8px;"></i>Increase buyer confidence</li>
+            <li><i class="fas fa-unlock" style="color:var(--accent);margin-right:8px;"></i>Demystify financing & APR</li>
+            <li><i class="fas fa-eye" style="color:var(--accent);margin-right:8px;"></i>Provide transparent price comparisons</li>
+            <li><i class="fas fa-handshake" style="color:var(--accent);margin-right:8px;"></i>Offer negotiation scripts & dealership reviews</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="persona">
+      <h2><i class="fas fa-user-circle section-icon"></i> Design persona</h2>
+      <div class="card">
+        <div style="display:flex;gap:24px;align-items:flex-start;margin-bottom:24px;">
+          <div style="width:120px;height:120px;overflow:hidden;padding:0;border-radius:16px;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,0.1);"><img src="images/persona.png" alt="Max Thomas" style="width:100%;height:100%;object-fit:fill;" /></div>
+          <div style="flex:1;">
+            <h3>Max Thomas — The Anxious First-Time Buyer</h3>
+            <div style="margin-top:12px;padding:16px;background:rgba(250, 175, 64, 0.1);border-left:4px solid var(--accent);border-radius:8px;">
+              <p class="small" style="margin:0;font-style:italic;color:var(--text-primary);">"I've been thinking about buying a new car, but I'm scared I'll end up paying too much for it, and getting scammed by the dealer"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:24px;">
+          <div>
+            <h4 style="margin:0 0 12px 0;font-size:18px;font-weight:600;color:var(--text-primary);"><i class="fas fa-book icon"></i>Bio</h4>
+            <p class="small" style="margin:0;">Max is a meticulous but anxious college student who tends to overthink big decisions and struggles with procrastination. He has a part-time job and is involved in several campus organizations. In his free time, Max enjoys playing video games, reading comics, and listening to music. Since he doesn't own a car, he relies on his family and friends for transportation, which has caused him to miss out on some events he was anticipating.</p>
+          </div>
+
+          <div>
+            <h4 style="margin:0 0 12px 0;font-size:18px;font-weight:600;color:var(--text-primary);"><i class="fas fa-info-circle icon"></i>Facts</h4>
+            <ul class="small" style="margin:0;padding-left:20px;">
+              <li><strong>Age:</strong> 20</li>
+              <li><strong>Year:</strong> 3rd Year Student</li>
+              <li><strong>Location:</strong> Richardson TX</li>
+              <li><strong>Home:</strong> Lives Off Campus</li>
+              <li><strong>Graduation:</strong> Spring 2026</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;">
+          <h4 style="margin:0 0 12px 0;font-size:18px;font-weight:600;color:var(--text-primary);"><i class="fas fa-exclamation-triangle icon"></i>Frustrations</h4>
+          <ul class="small" style="margin:0;padding-left:20px;">
+            <li>Can't go places freely without a car</li>
+            <li>Feels like an inconvenience to his friends and family</li>
+            <li>Low confidence in his own knowledge and about dealerships</li>
+            <li>Frequent procrastination</li>
+            <li>Overwhelmed by the car buying process</li>
+            <li>Frequent overthinker</li>
+            <li>Scared of being pressured or misled</li>
+            <li>Scared of negotiating with slimy sales representatives</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:24px;">
+          <h4 style="margin:0 0 12px 0;font-size:18px;font-weight:600;color:var(--text-primary);"><i class="fas fa-brain icon"></i>Personality Traits</h4>
+          <div class="chips small">
+            <div class="chip">Anxious</div>
+            <div class="chip">Ambivert</div>
+            <div class="chip">Cautious</div>
+            <div class="chip">Impatient</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ideation">
+      <h2><i class="fas fa-lightbulb section-icon"></i> Ideation & concept</h2>
+      <div class="card">
+        <h3><i class="fas fa-rocket icon"></i>Blue-sky features</h3>
+        <ul class="small">
+          <li><i class="fas fa-graduation-cap" style="color:var(--accent);margin-right:8px;"></i>Learning Center (videos + quick primers)</li>
+          <li><i class="fas fa-calculator" style="color:var(--accent);margin-right:8px;"></i>Out-the-door price calculator</li>
+          <li><i class="fas fa-comments" style="color:var(--accent);margin-right:8px;"></i>Negotiation scripts & role-play coach</li>
+          <li><i class="fas fa-star" style="color:var(--accent);margin-right:8px;"></i>Dealership & sales rep reviews</li>
+          <li><i class="fas fa-car" style="color:var(--accent);margin-right:8px;"></i>Vehicle comparison with expert notes</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:12px" class="card">
+        <h3><i class="fas fa-check-circle icon"></i>Converged features (MVP)</h3>
+        <div class="features" style="margin-top:8px">
+          <div class="feature"><strong><i class="fas fa-graduation-cap" style="color:var(--accent);margin-right:8px;"></i>Learning Center</strong><div class="small">Step-by-step lessons on loans, APR, and warranties.</div></div>
+          <div class="feature"><strong><i class="fas fa-calculator" style="color:var(--accent);margin-right:8px;"></i>Price Calculator</strong><div class="small">True out-the-door estimate including fees and taxes.</div></div>
+          <div class="feature"><strong><i class="fas fa-file-alt" style="color:var(--accent);margin-right:8px;"></i>Negotiation Scripts</strong><div class="small">Copyable lines and tactics for the dealership conversation.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2><i class="fas fa-cogs section-icon"></i> Feature walkthrough</h2>
+      <p class="small">Below we show each feature with visuals and why it matters to the SOI.</p>
+      <div style="margin-top:12px" class="grid">
+        <div class="card">
+          <h3><i class="fas fa-graduation-cap icon"></i>Learning Center</h3>
+          <p class="small">Short modules that explain financing in plain language with examples and calculators. Lower cognitive load for students who are new to loans.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-car icon"></i>Vehicle Comparison</h3>
+          <p class="small">Side-by-side specs, expert notes, and estimated monthly payment ranges that factor in credit scenarios.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="grid">
+        <div class="card">
+          <h3><i class="fas fa-star icon"></i>Dealership Reviews</h3>
+          <p class="small">Community-sourced sales rep reviews and red-flag indicators so users can evaluate trustworthiness.</p>
+        </div>
+        <div class="card">
+          <h3><i class="fas fa-calculator icon"></i>Out-the-Door Calculator</h3>
+          <p class="small">Transparent fee breakdown with a printable summary to bring to the dealership.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="prototype">
+        <iframe style="border: 1px solid rgba(0, 0, 0, 0.1);" width="800" height="450" src="https://embed.figma.com/proto/XCIHPcIHxFGmICQ7QmE3Jj/Car-Wise-Wireframes?node-id=794-20&p=f&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=794%3A20&show-proto-sidebar=1&embed-host=share" allowfullscreen></iframe>    </section>
+
+    
+
+    <section id="summary">
+      <h2><i class="fas fa-clipboard-check section-icon"></i> Summary & next steps</h2>
+      <div class="card">
+        <p class="small"><i class="fas fa-check-circle" style="color:var(--accent);margin-right:8px;"></i>CarWise reduces anxiety for first-time buyers by combining plain-language education, transparent pricing, and negotiation support.</p>
+        <div style="margin-top:20px">
+          <h4 style="margin:0 0 12px 0;font-size:18px;font-weight:600;color:var(--text-primary);"><i class="fas fa-arrow-right icon"></i>Next steps</h4>
+          <ul class="small">
+            <li><i class="fas fa-user-check" style="color:var(--accent);margin-right:8px;"></i>User testing (moderated)</li>
+            <li><i class="fas fa-chart-line" style="color:var(--accent);margin-right:8px;"></i>Analytics for KPI tracking</li>
+            <li><i class="fas fa-plug" style="color:var(--accent);margin-right:8px;"></i>Phased engineering to connect to lender APIs for live rates</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2><i class="fas fa-envelope section-icon"></i> Contact</h2>
+      <div class="card grid">
+        <div>
+          <h3><i class="fas fa-user icon"></i>Mason Thomas</h3>
+          <p class="small"><i class="fas fa-briefcase" style="color:var(--accent);margin-right:8px;"></i>Lead Developer — <a href="mailto:masont@utdallas.edu">masont@utdallas.edu</a></p>
+          <p class="small">
+            <a href="https://www.linkedin.com/in/masonthomas14/" target="_blank" style="margin-right:16px;"><i class="fab fa-linkedin" style="color:var(--accent);margin-right:6px;"></i>LinkedIn</a>
+            <a href="#" target="_blank"><i class="fab fa-github" style="color:var(--accent);margin-right:6px;"></i>GitHub</a>
+          </p>
+        </div>
+        <div>
+          <h3><i class="fas fa-folder icon"></i>Project files</h3>
+          <p class="small">Access project documentation and resources below.</p>
+          <ul class="small">
+            <li><a href="#"><i class="fas fa-file-pdf" style="color:var(--accent2);margin-right:8px;"></i>CarWise Final Presentation (PDF)</a></li>
+            <li><a href="#"><i class="fas fa-file-pdf" style="color:var(--accent2);margin-right:8px;"></i>Rubric (PDF)</a></li>
+            <li><a href="#"><i class="fab fa-figma" style="color:var(--accent);margin-right:8px;"></i>Figma Prototype</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="small">© CarWise — Project for Capital One • Built by Mason Thomas</div>
+      <div class="small">Case study project</div>
+    </footer>
+  </div>
+</body>
+</html>
